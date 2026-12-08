@@ -1,410 +1,1024 @@
+
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Wesamba Innocent | Computer Science Student, Cybersecurity Focus</title>
-  <meta name="description" content="Wesamba Innocent is a Computer Science student at Kibabii University focused on cybersecurity, building practical web applications on the side.">
+  <title>Wesamba Innocent | Computer Science & Cybersecurity</title>
+
+  <meta name="description" content="Portfolio of Wesamba Innocent, a Computer Science student at Kibabii University interested in cybersecurity, web development, graphic design and AI-assisted development.">
+
   <meta name="author" content="Wesamba Innocent">
-  <meta name="theme-color" content="#0D1413">
+  <meta name="theme-color" content="#07111f">
 
-  <meta property="og:title" content="Wesamba Innocent | Cybersecurity-focused Computer Science student">
-  <meta property="og:description" content="Computer Science student at Kibabii University. Cybersecurity focus, web development on the side.">
+  <meta property="og:title" content="Wesamba Innocent | Developer Portfolio">
+  <meta property="og:description" content="Computer Science student, aspiring cybersecurity professional and developer.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://innocent-wesamba.netlify.app/innocent.png">
+  <meta property="og:image" content="innocent.png">
 
-  <!-- Apply saved theme before the page paints (no flash) -->
   <script>
     try {
-      var t = localStorage.getItem("portfolio-theme");
-      if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", t);
-    } catch (e) {}
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (error) {}
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
-  <!-- Order matters: Supabase, then achievements list, then main script -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="achievements.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============ HEADER ============ -->
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- HEADER -->
+
   <header class="site-header">
-    <div class="wrap header-inner">
 
-      <a class="brand" href="#home" aria-label="Wesamba Innocent, home">
-        <span class="brand-mark">WI</span>
-        <span class="brand-name">Wesamba Innocent</span>
-      </a>
+    <a href="#home" class="brand">
+      <span class="brand-mark">WI<span>.</span></span>
+      <span>Wesamba Innocent</span>
+    </a>
 
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#security">Cybersecurity</a>
-        <a href="#projects">Projects</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#support">Support</a>
-        <a href="#contact">Contact</a>
-      </nav>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#security">Cybersecurity</a>
+      <a href="#projects">Projects</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-      <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button">Light mode</button>
-        <button class="menu-toggle" id="menu-toggle" type="button"
-                aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
+        <span class="theme-icon">☀</span>
+      </button>
 
+      <button class="menu-toggle" id="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
+
   </header>
 
 
   <main id="main">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="home">
-      <div class="wrap">
+    <!-- HERO -->
 
-        <div class="hero-grid">
+    <section class="hero section-shell" id="home">
 
-          <div class="hero-copy">
-            <h1>Wesamba Innocent</h1>
-            <p class="hero-role">Computer Science student building a career in cybersecurity.</p>
-            <p class="hero-intro">
-              I study at Kibabii University, learn how systems are attacked and defended,
-              and build practical web apps for people around me in my spare time.
-            </p>
+      <div class="hero-copy">
 
-            <div class="button-row">
-              <a class="btn btn-primary" href="#projects">View my projects</a>
-              <a class="btn btn-outline" href="resume.html">Resume</a>
-              <a class="btn btn-outline" href="#contact">Contact me</a>
-            </div>
-          </div>
-
-          <figure class="portrait">
-            <img src="innocent.png" alt="Portrait of Wesamba Innocent" fetchpriority="high">
-          </figure>
-
-        </div>
-
-        <!-- Terminal: the one moving element on the page -->
-        <div class="terminal" role="img" aria-label="Terminal summary: Wesamba Innocent, focus on cybersecurity, Python and Linux. Currently building a Python port scanner.">
-          <div class="terminal-title">innocent@portfolio:~</div>
-          <pre id="terminal" aria-hidden="true">$ whoami
-wesamba-innocent
-$ focus
-cybersecurity, python, linux
-$ building --now
-port-scanner (python, termux)   in progress
-$</pre>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about">
-      <div class="wrap">
-        <h2>About me</h2>
-
-        <div class="about-grid">
-          <div class="prose">
-            <p>
-              I'm a first-year Computer Science student at Kibabii University in
-              Bungoma County, originally from Kakamega. My goal is to work in
-              cybersecurity.
-            </p>
-            <p>
-              I'm learning Python and C through my university course. Web development
-              is my part-time craft: I taught myself HTML, CSS and JavaScript and use
-              them to build tools that solve real problems, like helping small
-              businesses manage their stock.
-            </p>
-            <p>
-              I use AI tools in my workflow, and I stay responsible for planning,
-              testing and improving everything I build. I'm open to mentorship,
-              learning opportunities and project collaborations.
-            </p>
-          </div>
-
-          <dl class="facts">
-            <div><dt>Location</dt><dd>Bungoma, Kenya</dd></div>
-            <div><dt>University</dt><dd>Kibabii University, Computer Science (expected 2030)</dd></div>
-            <div><dt>Focus</dt><dd>Cybersecurity</dd></div>
-            <div><dt>Part-time</dt><dd>Web and software development</dd></div>
-            <div><dt>Languages</dt><dd>English, Kiswahili</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ============ CYBERSECURITY ============ -->
-    <section class="section" id="security">
-      <div class="wrap">
-        <h2>Cybersecurity</h2>
-        <p class="section-lead">Where my learning is heading, and what I'm doing about it today.</p>
-
-        <div class="rows">
-          <div class="row">
-            <h3>Building now</h3>
-            <p>
-              A port scanner written in Python and run from Termux on my phone.
-              It's the first of several security tools I plan to build.
-            </p>
-          </div>
-          <div class="row">
-            <h3>Learning</h3>
-            <p>
-              Python and C at university, plus the Linux command line through Termux.
-              These are the foundations for understanding how networks and programs
-              can be tested and protected.
-            </p>
-          </div>
-          <div class="row">
-            <h3>Next</h3>
-            <p>
-              More security projects with write-ups as I finish them. Only finished
-              work gets listed here.
-            </p>
-          </div>
-        </div>
-
-        <h3 class="subhead">Skills and tools</h3>
-        <div class="skills">
-          <div>
-            <h4>Security and systems</h4>
-            <ul>
-              <li>Python (learning)</li>
-              <li>C (learning)</li>
-              <li>Linux command line (Termux)</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Web development</h4>
-            <ul>
-              <li>HTML, CSS, JavaScript</li>
-              <li>React and Tailwind CSS</li>
-              <li>Responsive design</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Backend and deployment</h4>
-            <ul>
-              <li>Supabase, Appwrite</li>
-              <li>Git and GitHub</li>
-              <li>Netlify, Vercel</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Other strengths</h4>
-            <ul>
-              <li>Writing clear AI prompts</li>
-              <li>Poster design (Canva)</li>
-              <li>Photo editing</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ============ PROJECTS ============ -->
-    <section class="section" id="projects">
-      <div class="wrap">
-        <h2>Projects</h2>
-        <p class="section-lead">
-          Web apps I've built on the side. More projects, including security tools, will be added here.
+        <p class="eyebrow">
+          <span></span>
+          WELCOME TO MY PORTFOLIO
         </p>
+
+        <h1>
+          Wesamba
+          <span>Innocent.</span>
+        </h1>
+
+        <p class="hero-role">
+          Computer Science Student |
+          <i>Future Cybersecurity Professional</i>
+        </p>
+
+        <p class="hero-intro">
+          I'm a Computer Science student at Kibabii University
+          passionate about technology, cybersecurity, web development
+          and building digital solutions that solve real problems.
+        </p>
+
+        <div class="button-row">
+
+          <a href="#projects" class="button button-primary">
+            Explore my projects →
+          </a>
+
+          <a href="resume.pdf" class="button button-outline" download>
+            Download CV ↓
+          </a>
+
+        </div>
+
+        <div class="social-links">
+
+          <a href="https://github.com/wesambainnocent2401"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="GitHub">GH</a>
+
+          <a href="https://www.linkedin.com/in/wesamba-innocent-26070a409"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn">IN</a>
+
+          <a href="https://www.tiktok.com/@mr_flex53"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="TikTok">TK</a>
+
+          <a href="https://www.instagram.com/itswesamba"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram">IG</a>
+
+        </div>
+
+      </div>
+
+
+      <div class="hero-visual">
+
+        <div class="portrait-glow"></div>
+
+        <img
+          src="innocent.png"
+          alt="Portrait of Wesamba Innocent"
+          class="hero-photo"
+          fetchpriority="high">
+
+        <div class="floating-note">
+          <strong>My journey</strong>
+          <br>
+          Learn. Build. Improve.
+        </div>
+
+        <div class="code-window">
+
+          <div class="window-bar">
+            <span></span>
+            <span></span>
+            <span></span>
+            <small>innocent.py</small>
+          </div>
+
+          <pre><span class="code-purple">class</span> Developer:
+  name = <span class="code-green">"Wesamba"</span>
+  focus = <span class="code-green">"Cybersecurity"</span>
+  passion = <span class="code-green">"Technology"</span>
+
+  <span class="code-purple">def</span> grow(self):
+    <span class="code-purple">return</span> "Keep learning"</pre>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="section-block section-shell" id="about">
+
+      <div class="section-heading">
+
+        <p class="eyebrow"><span></span> GET TO KNOW ME</p>
+
+        <h2>About <span>me.</span></h2>
+
+      </div>
+
+
+      <div class="about-layout">
+
+        <div class="about-copy">
+
+          <p>
+            My name is Wesamba Innocent. I'm a first-year Bachelor
+            of Science in Computer Science student at Kibabii
+            University, Kenya.
+          </p>
+
+          <p>
+            I'm passionate about understanding how technology works,
+            creating useful applications and exploring the world of
+            cybersecurity. My long-term ambition is to become a
+            skilled cybersecurity professional.
+          </p>
+
+          <p>
+            Outside my university studies, I practise web development,
+            experiment with AI tools, create graphic designs and
+            develop personal software projects.
+          </p>
+
+          <p>
+            I believe in continuous learning, practical experience
+            and using technology to solve problems in our communities.
+            I'm open to mentorship, collaboration and opportunities
+            to grow.
+          </p>
+
+          <div class="fact-row">
+            <span>📍 Bungoma, Kenya</span>
+            <span>🎓 Kibabii University</span>
+            <span>💻 Computer Science</span>
+            <span>🌍 Technology enthusiast</span>
+          </div>
+
+        </div>
+
+
+        <div class="about-card">
+
+          <img src="innocent.png" alt="Wesamba Innocent">
+
+          <div class="about-card-caption">
+            <strong>Wesamba Innocent</strong>
+            <span>Computer Science Student</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section class="section-block section-shell" id="skills">
+
+      <div class="section-heading">
+
+        <p class="eyebrow"><span></span> WHAT I CAN DO</p>
+
+        <h2>My <span>skills.</span></h2>
+
+      </div>
+
+
+      <div class="skills-grid">
+
+        <article class="skill-card">
+          <span class="skill-index">01 / DEVELOPMENT</span>
+          <h3>Web Development</h3>
+          <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Responsive design</li>
+            <li>Building web applications</li>
+          </ul>
+        </article>
+
+
+        <article class="skill-card">
+          <span class="skill-index">02 / CREATIVE</span>
+          <h3>Graphic Design</h3>
+          <ul>
+            <li>Poster design</li>
+            <li>Canva</li>
+            <li>Visual communication</li>
+            <li>Photo editing</li>
+            <li>Creative content</li>
+          </ul>
+        </article>
+
+
+        <article class="skill-card">
+          <span class="skill-index">03 / ARTIFICIAL INTELLIGENCE</span>
+          <h3>AI & Prompt Engineering</h3>
+          <ul>
+            <li>AI prompt writing</li>
+            <li>Generative AI tools</li>
+            <li>AI-assisted problem solving</li>
+            <li>AI workflow improvement</li>
+          </ul>
+        </article>
+
+
+        <article class="skill-card">
+          <span class="skill-index">04 / BUILDING</span>
+          <h3>Vibe Coding</h3>
+          <ul>
+            <li>AI-assisted coding</li>
+            <li>Application development</li>
+            <li>Debugging and testing</li>
+            <li>Rapid prototyping</li>
+          </ul>
+        </article>
+
+
+        <article class="skill-card">
+          <span class="skill-index">05 / SECURITY</span>
+          <h3>Cybersecurity</h3>
+          <ul>
+            <li>Python (learning)</li>
+            <li>C programming (learning)</li>
+            <li>Linux and Termux</li>
+            <li>Networking fundamentals</li>
+          </ul>
+        </article>
+
+
+        <article class="skill-card">
+          <span class="skill-index">06 / TOOLS</span>
+          <h3>Development Tools</h3>
+          <ul>
+            <li>Git and GitHub</li>
+            <li>Supabase</li>
+            <li>Appwrite</li>
+            <li>Netlify and Vercel</li>
+          </ul>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- CYBERSECURITY -->
+
+    <section class="section-block section-shell" id="security">
+
+      <div class="section-heading">
+
+        <p class="eyebrow"><span></span> MY LEARNING JOURNEY</p>
+
+        <h2>Cybersecurity <span>journey.</span></h2>
+
+      </div>
+
+
+      <div class="about-copy">
+
+        <p>
+          Cybersecurity is the area of technology I want to build
+          my career around. I'm currently developing my understanding
+          of programming, computer systems, networking and digital
+          security.
+        </p>
+
+        <p>
+          My learning combines university coursework with independent
+          practice using Python, C and Linux through Termux.
+        </p>
+
+      </div>
+
+
+      <div class="projects-grid">
+
+        <article class="project-card">
+          <span class="project-number">01 / CURRENT FOCUS</span>
+          <h3>Programming</h3>
+          <p>
+            Improving my Python and C programming skills while
+            learning how software is developed and tested.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <span class="project-number">02 / SYSTEMS</span>
+          <h3>Linux & Networking</h3>
+          <p>
+            Learning command-line tools, networking fundamentals
+            and how computer systems communicate.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <span class="project-number">03 / PRACTICAL WORK</span>
+          <h3>Security Projects</h3>
+          <p>
+            Developing beginner-friendly projects to strengthen
+            my programming and cybersecurity knowledge.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <span class="project-number">04 / FUTURE GOAL</span>
+          <h3>Ethical Security</h3>
+          <p>
+            Building the knowledge needed to understand, assess
+            and protect systems responsibly.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+
+    <section class="section-block section-shell" id="projects">
+
+      <div class="section-heading">
+
+        <p class="eyebrow"><span></span> WHAT I'VE BUILT</p>
+
+        <h2>Featured <span>projects.</span></h2>
+
+        <p class="heading-note">
+          Practical applications built through learning,
+          experimentation and problem-solving.
+        </p>
+
+      </div>
+
+
+      <div class="projects-grid">
+
 
         <!-- STOCKFLOW -->
-        <article class="project">
-          <div class="project-head">
-            <h3>StockFlow</h3>
-            <p class="status status-live">Live</p>
-            <p class="project-type">Inventory management web app</p>
+
+        <article class="project-card">
+
+          <div class="project-topline">
+            <span class="project-number">PROJECT 01</span>
+            <span class="project-status"><i></i> Live</span>
           </div>
 
-          <div class="project-body">
-            <p>
-              Helps small and medium businesses keep track of products, stock levels,
-              sales, purchases, suppliers and customers, with prices in Kenyan shillings.
-            </p>
-            <ul class="bullets">
-              <li>Product and stock tracking</li>
-              <li>Sales and purchase records</li>
-              <li>Supplier and customer management</li>
-              <li>Reports and settings</li>
-            </ul>
-            <p class="note">
-              Built with AI assistance. I planned the features, guided the build and tested the app.
-            </p>
-            <p class="tags"><span>React</span><span>Tailwind CSS</span><span>Supabase</span></p>
-            <div class="button-row">
-              <a class="btn btn-primary btn-small" href="https://stockflow-wesamba.netlify.app/app#dashboard" target="_blank" rel="noopener noreferrer">Open live app</a>
-              <a class="btn btn-outline btn-small" href="https://github.com/wesambainnocent2401" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
+          <h3>StockFlow</h3>
+
+          <p class="project-type">
+            Inventory Management System
+          </p>
+
+          <p>
+            A web application designed to help small and medium
+            businesses manage their inventory, products, sales,
+            purchases, suppliers and customers.
+          </p>
+
+          <ul class="project-features">
+            <li>Product and stock tracking</li>
+            <li>Sales and purchase records</li>
+            <li>Supplier and customer management</li>
+            <li>Business reports and dashboard</li>
+          </ul>
+
+          <p class="project-note">
+            Developed with AI assistance. I planned the features,
+            guided development and tested the application.
+          </p>
+
+          <div class="tag-row">
+            <span>React</span>
+            <span>Tailwind CSS</span>
+            <span>Supabase</span>
           </div>
+
+          <div class="project-actions">
+
+            <a href="https://stockflow-wesamba.netlify.app/app#dashboard"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button button-primary button-small">
+              View live project ↗
+            </a>
+
+            <a href="https://github.com/wesambainnocent2401"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button button-outline button-small">
+              GitHub
+            </a>
+
+          </div>
+
         </article>
+
 
         <!-- GLOBAL MARKET -->
-        <article class="project">
-          <div class="project-head">
-            <h3>GLOBAL MARKET</h3>
-            <p class="status status-build">In development</p>
-            <p class="project-type">Advertisement website for Kenya</p>
+
+        <article class="project-card">
+
+          <div class="project-topline">
+            <span class="project-number">PROJECT 02</span>
+            <span class="project-status"><i></i> In development</span>
           </div>
 
-          <div class="project-body">
-            <p>
-              A website where people can post advertisements with photos and browse
-              what others are offering.
-            </p>
-            <ul class="bullets">
-              <li>Create an advertisement with media</li>
-              <li>Browse and discover listings</li>
-            </ul>
-            <p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Appwrite</span></p>
-            <div class="button-row">
-              <!-- When GLOBAL MARKET is live, add its link here, for example:
-              <a class="btn btn-primary btn-small" href="YOUR-LINK" target="_blank" rel="noopener noreferrer">Open live app</a> -->
-              <a class="btn btn-outline btn-small" href="https://github.com/wesambainnocent2401" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
+          <h3>GLOBAL MARKET</h3>
+
+          <p class="project-type">
+            Online Advertising Marketplace
+          </p>
+
+          <p>
+            A marketplace platform designed to connect buyers,
+            sellers and businesses through online advertisements.
+            The goal is to make discovering and promoting products
+            and services easier.
+          </p>
+
+          <ul class="project-features">
+            <li>Business and product advertisements</li>
+            <li>Media uploads for listings</li>
+            <li>Browse and discover listings</li>
+            <li>Business-focused marketplace experience</li>
+          </ul>
+
+          <div class="tag-row">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Appwrite</span>
           </div>
+
+          <div class="project-actions">
+
+            <a href="https://global-market-jade.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button button-primary button-small">
+              Visit GLOBAL MARKET ↗
+            </a>
+
+            <a href="https://github.com/wesambainnocent2401"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button button-outline button-small">
+              GitHub
+            </a>
+
+          </div>
+
         </article>
 
-        <p class="more-link"><a href="https://github.com/wesambainnocent2401" target="_blank" rel="noopener noreferrer">See all my code on GitHub</a></p>
+
+        <!-- LEARNSPHERE -->
+
+        <article class="project-card">
+
+          <div class="project-topline">
+            <span class="project-number">PROJECT 03</span>
+            <span class="project-status"><i></i> In development</span>
+          </div>
+
+          <h3>LearnSphere</h3>
+
+          <p class="project-type">
+            Digital Learning Platform
+          </p>
+
+          <p>
+            An educational platform concept intended to bring
+            learning resources, study materials, books, quizzes
+            and educational tools together in one place.
+          </p>
+
+          <ul class="project-features">
+            <li>Digital learning resources</li>
+            <li>Study materials and books</li>
+            <li>Quizzes and learning support</li>
+          </ul>
+
+          <div class="tag-row">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Supabase</span>
+          </div>
+
+          <p class="project-note">
+            Personal educational technology project.
+          </p>
+
+        </article>
+
+
+        <!-- PYTHON -->
+
+        <article class="project-card">
+
+          <div class="project-topline">
+            <span class="project-number">PROJECT 04</span>
+            <span class="project-status"><i></i> In progress</span>
+          </div>
+
+          <h3>Python Port Scanner</h3>
+
+          <p class="project-type">
+            Cybersecurity Learning Project
+          </p>
+
+          <p>
+            A beginner security-learning project developed
+            to practise Python programming and understand
+            basic networking concepts.
+          </p>
+
+          <div class="tag-row">
+            <span>Python</span>
+            <span>Termux</span>
+            <span>Networking</span>
+          </div>
+
+          <p class="project-note">
+            Learning project. Not presented as a completed
+            or production-ready security tool.
+          </p>
+
+        </article>
+
       </div>
+
+
+      <div class="up-next">
+
+        <div>
+          <span class="up-next-icon">⌘</span>
+          <strong>More projects</strong>
+          <small>Coming as I build</small>
+        </div>
+
+        <div>
+          <span class="up-next-icon">⚡</span>
+          <strong>New ideas</strong>
+          <small>Always exploring</small>
+        </div>
+
+        <div>
+          <span class="up-next-icon">🔐</span>
+          <strong>Security tools</strong>
+          <small>Learning and testing</small>
+        </div>
+
+        <div>
+          <span class="up-next-icon">🌐</span>
+          <strong>Web applications</strong>
+          <small>Building solutions</small>
+        </div>
+
+        <div>
+          <span class="up-next-icon">🚀</span>
+          <strong>Future work</strong>
+          <small>More to come</small>
+        </div>
+
+      </div>
+
     </section>
 
 
-    <!-- ============ ACHIEVEMENTS ============ -->
-    <section class="section" id="achievements">
-      <div class="wrap">
-        <h2>Achievements</h2>
-        <p class="section-lead">Milestones, certificates and wins, with photos.</p>
+    <!-- GALLERY -->
 
-        <div class="ach-grid" id="achievements-grid"></div>
+    <section class="section-block section-shell" id="gallery">
 
-        <p class="ach-empty" id="achievements-empty" hidden>
-          No achievements here yet. The first one will be added as soon as I earn it.
+      <div class="section-heading">
+
+        <p class="eyebrow"><span></span> MOMENTS & MEMORIES</p>
+
+        <h2>My <span>gallery.</span></h2>
+
+        <p class="heading-note">
+          A collection of personal moments, university life,
+          technology events and experiences.
         </p>
+
       </div>
+
+
+      <div class="gallery-grid" id="gallery-grid">
+
+        <!--
+          Add your photos later.
+
+          Example:
+
+          <figure class="gallery-item">
+            <img src="images/gallery/photo1.jpg" alt="University event">
+            <figcaption>University experience</figcaption>
+          </figure>
+        -->
+
+        <div class="gallery-empty">
+
+          <span>📸</span>
+
+          <h3>My photo collection is coming soon</h3>
+
+          <p>
+            I'll be sharing photographs from my university life,
+            projects, events and personal experiences here.
+          </p>
+
+        </div>
+
+      </div>
+
     </section>
 
 
-    <!-- ============ SUPPORT ============ -->
-    <section class="section" id="support">
-      <div class="wrap">
-        <h2>Support my work</h2>
+    <!-- ACHIEVEMENTS -->
 
-        <div class="support-panel">
-          <div class="prose">
-            <p>
-              If something I built helped you, or you'd like to encourage a student
-              developer, you can send a small coffee or gift. It's never expected,
-              and every bit is appreciated.
-            </p>
-          </div>
+    <section class="section-block section-shell" id="achievements">
 
-          <div class="pay">
-            <p class="pay-label">M-Pesa</p>
-            <p class="pay-number" id="mpesa-number">0710 800 205</p>
-            <button class="btn btn-outline btn-small" type="button" id="copy-number" data-copy="0710800205">Copy number</button>
-            <p class="pay-status" id="copy-status" role="status" aria-live="polite"></p>
-          </div>
-        </div>
+      <div class="section-heading">
+
+        <p class="eyebrow"><span></span> MY MILESTONES</p>
+
+        <h2>Achievements & <span>certificates.</span></h2>
+
+        <p class="heading-note">
+          Certificates, accomplishments and important milestones
+          along my learning journey.
+        </p>
+
       </div>
+
+
+      <div class="ach-grid" id="achievements-grid"></div>
+
+      <p class="ach-empty" id="achievements-empty" hidden>
+        No achievements added yet. This section will grow
+        as I complete courses and earn certificates.
+      </p>
+
     </section>
 
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section section-last" id="contact">
-      <div class="wrap">
-        <h2>Contact</h2>
+    <!-- RESUME -->
 
-        <div class="contact-grid">
+    <section class="section-block section-shell" id="resume">
 
-          <div class="contact-copy">
-            <p class="section-lead">
-              Have a project idea, an internship opportunity or advice for a student
-              developer? Send me a message, or find me on any of these.
-            </p>
+      <div class="section-heading">
 
-            <ul class="contact-list">
-              <li><span>Email</span><a href="mailto:Com0063g@student.kibu.ac.ke">Com0063g@student.kibu.ac.ke</a></li>
-              <li><span>WhatsApp</span><a href="https://wa.me/254710800205" target="_blank" rel="noopener noreferrer">0710 800 205</a></li>
-              <li><span>GitHub</span><a href="https://github.com/wesambainnocent2401" target="_blank" rel="noopener noreferrer">wesambainnocent2401</a></li>
-              <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/wesamba-innocent-26070a409" target="_blank" rel="noopener noreferrer">Wesamba Innocent</a></li>
-              <li><span>TikTok</span><a href="https://www.tiktok.com/@mr_flex53" target="_blank" rel="noopener noreferrer">@mr_flex53</a></li>
-              <li><span>Instagram</span><a href="https://www.instagram.com/itswesamba" target="_blank" rel="noopener noreferrer">@itswesamba</a></li>
-              <li><span>Facebook</span><a href="https://www.facebook.com/profile.php?id=61560791684169" target="_blank" rel="noopener noreferrer">Wesamba Innocent</a></li>
-            </ul>
-          </div>
+        <p class="eyebrow"><span></span> PROFESSIONAL PROFILE</p>
 
-          <form id="contact-form" class="contact-form" novalidate>
-            <div class="form-row">
-              <div class="field">
-                <label for="name">Your name</label>
-                <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
-              </div>
-              <div class="field">
-                <label for="email">Email address</label>
-                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
-              </div>
-            </div>
+        <h2>My <span>resume.</span></h2>
 
-            <div class="field">
-              <label for="message">Your message</label>
-              <textarea id="message" name="message" rows="5" maxlength="3000" required></textarea>
-            </div>
+      </div>
 
-            <!-- Anti-spam field: must stay empty -->
-            <div class="trap-wrap" aria-hidden="true">
-              <label for="website">Leave this field empty</label>
-              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
 
-            <div class="form-bottom">
-              <span id="form-status" role="status" aria-live="polite"></span>
-              <button class="btn btn-primary" type="submit" id="send-btn">Send message</button>
-            </div>
+      <div class="resume-card">
 
-            <p class="privacy-note">Your details are used only to reply to your message.</p>
-          </form>
+        <div>
+          <span class="project-number">WESAMBA INNOCENT</span>
+
+          <h3>My Curriculum Vitae</h3>
+
+          <p>
+            Learn more about my education, technical skills,
+            projects and professional interests.
+          </p>
 
         </div>
+
+
+        <div class="project-actions">
+
+          <a href="resume.pdf"
+            class="button button-primary"
+            download>
+            Download my resume ↓
+          </a>
+
+          <a href="resume.pdf"
+            class="button button-outline"
+            target="_blank"
+            rel="noopener noreferrer">
+            View resume ↗
+          </a>
+
+        </div>
+
       </div>
+
+    </section>
+
+
+    <!-- SUPPORT -->
+
+    <section class="section-block section-shell" id="support">
+
+      <div class="section-heading">
+
+        <p class="eyebrow"><span></span> SUPPORT MY JOURNEY</p>
+
+        <h2>Support my <span>work.</span></h2>
+
+      </div>
+
+
+      <div class="support-card">
+
+        <p>
+          If my work has helped you, or you'd like to encourage
+          a student developer, you can send a small contribution.
+          Your support is appreciated but never expected.
+        </p>
+
+        <div class="pay">
+
+          <p class="pay-label">M-Pesa</p>
+
+          <p class="pay-number" id="mpesa-number">
+            0710 800 205
+          </p>
+
+          <button
+            class="button button-outline button-small"
+            type="button"
+            id="copy-number"
+            data-copy="0710800205">
+            Copy number
+          </button>
+
+          <p class="pay-status" id="copy-status"
+            role="status" aria-live="polite"></p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="section-block section-shell contact-section"
+      id="contact">
+
+      <div class="contact-copy">
+
+        <p class="eyebrow"><span></span> LET'S CONNECT</p>
+
+        <h2>Have an idea?<br><span>Let's talk.</span></h2>
+
+        <p>
+          Have a project idea, mentorship opportunity,
+          collaboration proposal or advice? I'd be glad
+          to hear from you.
+        </p>
+
+
+        <a class="contact-email"
+          href="mailto:Com0063g@student.kibu.ac.ke">
+          ✉ Com0063g@student.kibu.ac.ke
+        </a>
+
+        <a class="contact-github"
+          href="https://github.com/wesambainnocent2401"
+          target="_blank"
+          rel="noopener noreferrer">
+          ↗ GitHub profile
+        </a>
+
+        <a class="contact-github"
+          href="https://wa.me/254710800205"
+          target="_blank"
+          rel="noopener noreferrer">
+          ↗ WhatsApp
+        </a>
+
+        <a class="contact-github"
+          href="https://www.linkedin.com/in/wesamba-innocent-26070a409"
+          target="_blank"
+          rel="noopener noreferrer">
+          ↗ LinkedIn
+        </a>
+
+        <a class="contact-github"
+          href="https://www.facebook.com/profile.php?id=61560791684169"
+          target="_blank"
+          rel="noopener noreferrer">
+          ↗ Facebook
+        </a>
+
+      </div>
+
+
+      <form id="contact-form"
+        class="contact-form"
+        novalidate>
+
+        <div class="form-row">
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              maxlength="100"
+              required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required>
+          </div>
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="message">Your message</label>
+
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            maxlength="3000"
+            required></textarea>
+
+        </div>
+
+
+        <div class="trap-wrap" aria-hidden="true">
+
+          <label for="website">Leave this field empty</label>
+
+          <input
+            id="website"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off">
+
+        </div>
+
+
+        <div class="form-bottom">
+
+          <span id="form-status"
+            role="status"
+            aria-live="polite"></span>
+
+          <button
+            class="button button-primary"
+            type="submit"
+            id="send-btn">
+            Send message →
+          </button>
+
+        </div>
+
+
+        <p class="privacy-note">
+          Your details are used only to reply to your message.
+        </p>
+
+      </form>
+
     </section>
 
   </main>
 
 
-  <!-- ============ FOOTER ============ -->
+  <!-- FOOTER -->
+
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>&copy; <span id="year"></span> Wesamba Innocent. Built in Kenya.</p>
-      <a href="#home">Back to top</a>
-    </div>
+
+    <p>
+      © <span id="year"></span> Wesamba Innocent.
+      Built with passion in Kenya.
+    </p>
+
+    <a href="#home" class="back-top">
+      Back to top ↑
+    </a>
+
   </footer>
 
 
-  <!-- Achievement photo viewer -->
-  <dialog id="lightbox" class="lightbox" aria-label="Achievement photo">
-    <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
+  <!-- ACHIEVEMENT PHOTO VIEWER -->
+
+  <dialog id="lightbox" class="lightbox"
+    aria-label="Achievement photo">
+
+    <button type="button"
+      class="lightbox-close"
+      id="lightbox-close">
+      Close
+    </button>
+
     <img id="lightbox-img" src="" alt="">
+
     <p id="lightbox-caption"></p>
+
   </dialog>
 
 </body>
