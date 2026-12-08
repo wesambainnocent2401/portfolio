@@ -1,600 +1,411 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#050d1c">
-  <meta name="description" content="Wesamba Innocent is a Computer Science student and web developer at Kibabii University, building practical web applications.">
+  <title>Wesamba Innocent | Computer Science Student, Cybersecurity Focus</title>
+  <meta name="description" content="Wesamba Innocent is a Computer Science student at Kibabii University focused on cybersecurity, building practical web applications on the side.">
   <meta name="author" content="Wesamba Innocent">
+  <meta name="theme-color" content="#0D1413">
 
-  <meta property="og:title" content="Wesamba Innocent | Developer Portfolio">
-  <meta property="og:description" content="Computer Science student and web developer building practical digital solutions.">
+  <meta property="og:title" content="Wesamba Innocent | Cybersecurity-focused Computer Science student">
+  <meta property="og:description" content="Computer Science student at Kibabii University. Cybersecurity focus, web development on the side.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://innocent-wesamba.netlify.app/innocent.png">
 
-  <title>Wesamba Innocent | Developer Portfolio</title>
+  <!-- Apply saved theme before the page paints (no flash) -->
+  <script>
+    try {
+      var t = localStorage.getItem("portfolio-theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- Supabase (must load before script.js) -->
+  <!-- Order matters: Supabase, then achievements list, then main script -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-
-  <!-- Main JavaScript -->
+  <script src="achievements.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 
 <body>
-
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- HEADER -->
+  <!-- ============ HEADER ============ -->
   <header class="site-header">
+    <div class="wrap header-inner">
 
-    <a class="brand" href="#home">
-      <span class="brand-mark">WI<span>.</span></span>
-      <span>Wesamba <b>Innocent</b></span>
-    </a>
+      <a class="brand" href="#home" aria-label="Wesamba Innocent, home">
+        <span class="brand-mark">WI</span>
+        <span class="brand-name">Wesamba Innocent</span>
+      </a>
 
-    <button class="menu-toggle" id="menu-toggle"
-      type="button"
-      aria-label="Open navigation"
-      aria-expanded="false"
-      aria-controls="site-nav">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#security">Cybersecurity</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#support">Support</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <a href="#home" class="nav-link active">Home</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#projects" class="nav-link">Projects</a>
-      <a href="#contact" class="nav-link">Contact</a>
-    </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button">Light mode</button>
+        <button class="menu-toggle" id="menu-toggle" type="button"
+                aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
 
-    <button class="theme-toggle"
-      id="theme-toggle"
-      type="button"
-      aria-label="Switch to light theme"
-      title="Toggle theme">
-      <span class="theme-icon">☀</span>
-    </button>
-
+    </div>
   </header>
 
 
   <main id="main">
 
-    <!-- HERO SECTION -->
-    <section class="hero section-shell" id="home">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="wrap">
 
-      <div class="hero-copy">
+        <div class="hero-grid">
 
-        <p class="eyebrow">
-          <span></span> HELLO, I'M
-        </p>
+          <div class="hero-copy">
+            <h1>Wesamba Innocent</h1>
+            <p class="hero-role">Computer Science student building a career in cybersecurity.</p>
+            <p class="hero-intro">
+              I study at Kibabii University, learn how systems are attacked and defended,
+              and build practical web apps for people around me in my spare time.
+            </p>
 
-        <h1>
-          Wesamba <span>Innocent</span>
-        </h1>
-
-        <h2 class="hero-role">
-          Computer Science Student <i>&amp;</i> Web Developer
-        </h2>
-
-        <p class="hero-intro">
-          I build useful websites and practical software, learn by
-          creating real projects, and enjoy turning everyday problems
-          into digital solutions.
-        </p>
-
-        <div class="button-row">
-          <a class="button button-primary" href="#projects">
-            Explore my projects <span>↗</span>
-          </a>
-          <a class="button button-outline" href="#contact">
-            Get in touch
-          </a>
-        </div>
-
-        <div class="social-links">
-          <a href="https://github.com/wesambainnocent2401"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="GitHub">GH</a>
-
-          <a href="mailto:wesambainnocent0@gmail.com"
-             aria-label="Email">@</a>
-        </div>
-
-      </div>
-
-
-      <div class="hero-visual">
-
-        <div class="portrait-glow"></div>
-
-        <img
-          class="hero-photo"
-          src="innocent.png"
-          alt="Wesamba Innocent"
-          fetchpriority="high">
-
-        <div class="code-window">
-
-          <div class="window-bar">
-            <span></span>
-            <span></span>
-            <span></span>
-            <small>about-me.js</small>
+            <div class="button-row">
+              <a class="btn btn-primary" href="#projects">View my projects</a>
+              <a class="btn btn-outline" href="resume.html">Resume</a>
+              <a class="btn btn-outline" href="#contact">Contact me</a>
+            </div>
           </div>
 
-          <pre><code><span class="code-purple">const</span> developer = {
-  name: <span class="code-green">"Wesamba"</span>,
-  field: <span class="code-green">"Computer Science"</span>,
-  school: <span class="code-green">"Kibabii University"</span>,
-  tools: [<span class="code-green">"React"</span>, <span class="code-green">"JavaScript"</span>],
-  mindset: <span class="code-green">"Always learning"</span>
-};</code></pre>
+          <figure class="portrait">
+            <img src="innocent.png" alt="Portrait of Wesamba Innocent" fetchpriority="high">
+          </figure>
 
         </div>
 
-        <p class="floating-note">
-          Building today.<br>
-          <strong>Learning always.</strong>
-        </p>
+        <!-- Terminal: the one moving element on the page -->
+        <div class="terminal" role="img" aria-label="Terminal summary: Wesamba Innocent, focus on cybersecurity, Python and Linux. Currently building a Python port scanner.">
+          <div class="terminal-title">innocent@portfolio:~</div>
+          <pre id="terminal" aria-hidden="true">$ whoami
+wesamba-innocent
+$ focus
+cybersecurity, python, linux
+$ building --now
+port-scanner (python, termux)   in progress
+$</pre>
+        </div>
 
       </div>
-
     </section>
 
 
-    <!-- ABOUT SECTION -->
-    <section class="section-shell section-block" id="about">
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <h2>About me</h2>
 
-      <div class="section-heading">
-
-        <p class="eyebrow">
-          <span></span> A LITTLE ABOUT ME
-        </p>
-
-        <h2>
-          Curious mind. <span>Practical builder.</span>
-        </h2>
-
-      </div>
-
-
-      <div class="about-layout">
-
-        <div class="about-copy">
-
-          <p>
-            I'm a first-year Computer Science student at Kibabii
-            University in Bungoma County, originally from Kakamega.
-            I went to St. Xavier Shikoti for high school.
-          </p>
-
-          <p>
-            I'm teaching myself HTML, CSS and JavaScript, while
-            learning Python and C through my university course.
-            I also use AI tools as part of my development workflow,
-            while taking responsibility for planning, testing and
-            improving what I build.
-          </p>
-
-          <p>
-            I enjoy projects that solve practical problems for
-            people around me, such as helping small businesses
-            manage their stock. I speak English and Kiswahili,
-            and I'm open to learning opportunities, mentorship
-            and suitable project collaborations.
-          </p>
-
-          <div class="fact-row">
-            <span>⌖ Bungoma, Kenya</span>
-            <span>⌘ Kibabii University</span>
-            <span>◉ English &amp; Kiswahili</span>
+        <div class="about-grid">
+          <div class="prose">
+            <p>
+              I'm a first-year Computer Science student at Kibabii University in
+              Bungoma County, originally from Kakamega. My goal is to work in
+              cybersecurity.
+            </p>
+            <p>
+              I'm learning Python and C through my university course. Web development
+              is my part-time craft: I taught myself HTML, CSS and JavaScript and use
+              them to build tools that solve real problems, like helping small
+              businesses manage their stock.
+            </p>
+            <p>
+              I use AI tools in my workflow, and I stay responsible for planning,
+              testing and improving everything I build. I'm open to mentorship,
+              learning opportunities and project collaborations.
+            </p>
           </div>
 
+          <dl class="facts">
+            <div><dt>Location</dt><dd>Bungoma, Kenya</dd></div>
+            <div><dt>University</dt><dd>Kibabii University, Computer Science (expected 2030)</dd></div>
+            <div><dt>Focus</dt><dd>Cybersecurity</dd></div>
+            <div><dt>Part-time</dt><dd>Web and software development</dd></div>
+            <div><dt>Languages</dt><dd>English, Kiswahili</dd></div>
+          </dl>
         </div>
-
-
-        <aside class="about-card">
-
-          <img
-            src="innocent.png"
-            alt="Portrait of Wesamba Innocent"
-            loading="lazy">
-
-          <div class="about-card-caption">
-            <strong>Wesamba Innocent</strong>
-            <span>Computer Science Student &amp; Web Developer</span>
-          </div>
-
-        </aside>
-
       </div>
-
     </section>
 
 
-    <!-- SKILLS SECTION -->
-    <section class="section-shell section-block" id="skills">
+    <!-- ============ CYBERSECURITY ============ -->
+    <section class="section" id="security">
+      <div class="wrap">
+        <h2>Cybersecurity</h2>
+        <p class="section-lead">Where my learning is heading, and what I'm doing about it today.</p>
 
-      <div class="section-heading section-heading-row">
-
-        <div>
-          <p class="eyebrow">
-            <span></span> MY TOOLKIT
-          </p>
-          <h2>Skills &amp; technologies</h2>
+        <div class="rows">
+          <div class="row">
+            <h3>Building now</h3>
+            <p>
+              A port scanner written in Python and run from Termux on my phone.
+              It's the first of several security tools I plan to build.
+            </p>
+          </div>
+          <div class="row">
+            <h3>Learning</h3>
+            <p>
+              Python and C at university, plus the Linux command line through Termux.
+              These are the foundations for understanding how networks and programs
+              can be tested and protected.
+            </p>
+          </div>
+          <div class="row">
+            <h3>Next</h3>
+            <p>
+              More security projects with write-ups as I finish them. Only finished
+              work gets listed here.
+            </p>
+          </div>
         </div>
 
-        <p class="heading-note">
-          Growing through practice, one project at a time.
-        </p>
-
+        <h3 class="subhead">Skills and tools</h3>
+        <div class="skills">
+          <div>
+            <h4>Security and systems</h4>
+            <ul>
+              <li>Python (learning)</li>
+              <li>C (learning)</li>
+              <li>Linux command line (Termux)</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Web development</h4>
+            <ul>
+              <li>HTML, CSS, JavaScript</li>
+              <li>React and Tailwind CSS</li>
+              <li>Responsive design</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Backend and deployment</h4>
+            <ul>
+              <li>Supabase, Appwrite</li>
+              <li>Git and GitHub</li>
+              <li>Netlify, Vercel</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Other strengths</h4>
+            <ul>
+              <li>Writing clear AI prompts</li>
+              <li>Poster design (Canva)</li>
+              <li>Photo editing</li>
+            </ul>
+          </div>
+        </div>
       </div>
-
-
-      <div class="skills-grid">
-
-        <article class="skill-card">
-          <span class="skill-index">01</span>
-          <h3>Frontend</h3>
-          <ul>
-            <li>HTML</li>
-            <li>CSS &amp; responsive design</li>
-            <li>JavaScript</li>
-            <li>React</li>
-            <li>Tailwind CSS</li>
-          </ul>
-        </article>
-
-        <article class="skill-card">
-          <span class="skill-index">02</span>
-          <h3>Backend &amp; data</h3>
-          <ul>
-            <li>Supabase</li>
-            <li>Appwrite</li>
-            <li>Python — learning</li>
-            <li>C — learning</li>
-          </ul>
-        </article>
-
-        <article class="skill-card">
-          <span class="skill-index">03</span>
-          <h3>Tools &amp; deployment</h3>
-          <ul>
-            <li>Git &amp; GitHub</li>
-            <li>Netlify</li>
-            <li>Vercel</li>
-            <li>AI-assisted development</li>
-          </ul>
-        </article>
-
-        <article class="skill-card">
-          <span class="skill-index">04</span>
-          <h3>Working strengths</h3>
-          <ul>
-            <li>Problem solving</li>
-            <li>Writing clear prompts</li>
-            <li>Self-directed learning</li>
-            <li>Communication</li>
-          </ul>
-        </article>
-
-      </div>
-
     </section>
 
 
-    <!-- PROJECTS SECTION -->
-    <section class="section-shell section-block" id="projects">
-
-      <div class="section-heading section-heading-row">
-
-        <div>
-          <p class="eyebrow">
-            <span></span> SELECTED WORK
-          </p>
-          <h2>Projects I've built</h2>
-        </div>
-
-        <a class="text-link"
-           href="https://github.com/wesambainnocent2401"
-           target="_blank"
-           rel="noopener noreferrer">
-          More on GitHub ↗
-        </a>
-
-      </div>
-
-
-      <div class="projects-grid">
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <p class="section-lead">
+          Web apps I've built on the side. More projects, including security tools, will be added here.
+        </p>
 
         <!-- STOCKFLOW -->
-        <article class="project-card">
-
-          <div class="project-topline">
-            <span class="project-number">PROJECT 01</span>
-            <span class="project-status"><i></i> Live</span>
+        <article class="project">
+          <div class="project-head">
+            <h3>StockFlow</h3>
+            <p class="status status-live">Live</p>
+            <p class="project-type">Inventory management web app</p>
           </div>
 
-          <h3>StockFlow</h3>
-
-          <p class="project-type">Inventory management web app</p>
-
-          <p>
-            A tool designed to help small and medium businesses
-            keep track of products, stock levels, sales, purchases,
-            suppliers and customers, with prices in Kenyan shillings.
-          </p>
-
-          <ul class="project-features">
-            <li>Product and stock tracking</li>
-            <li>Sales and purchase records</li>
-            <li>Supplier and customer management</li>
-            <li>Reports and settings</li>
-          </ul>
-
-          <p class="project-note">
-            Built with AI assistance; I planned the features,
-            guided implementation and tested the app.
-          </p>
-
-          <div class="tag-row">
-            <span>React</span>
-            <span>Tailwind CSS</span>
-            <span>Supabase</span>
+          <div class="project-body">
+            <p>
+              Helps small and medium businesses keep track of products, stock levels,
+              sales, purchases, suppliers and customers, with prices in Kenyan shillings.
+            </p>
+            <ul class="bullets">
+              <li>Product and stock tracking</li>
+              <li>Sales and purchase records</li>
+              <li>Supplier and customer management</li>
+              <li>Reports and settings</li>
+            </ul>
+            <p class="note">
+              Built with AI assistance. I planned the features, guided the build and tested the app.
+            </p>
+            <p class="tags"><span>React</span><span>Tailwind CSS</span><span>Supabase</span></p>
+            <div class="button-row">
+              <a class="btn btn-primary btn-small" href="https://stockflow-wesamba.netlify.app/app#dashboard" target="_blank" rel="noopener noreferrer">Open live app</a>
+              <a class="btn btn-outline btn-small" href="https://github.com/wesambainnocent2401" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
           </div>
-
-          <div class="project-actions">
-            <a class="button button-primary button-small"
-               href="https://stockflow-wesamba.netlify.app/app#dashboard"
-               target="_blank"
-               rel="noopener noreferrer">
-              Open live app ↗
-            </a>
-
-            <a class="button button-outline button-small"
-               href="https://github.com/wesambainnocent2401"
-               target="_blank"
-               rel="noopener noreferrer">
-              GitHub ↗
-            </a>
-          </div>
-
         </article>
 
-
-        <!-- JOBCONNECT -->
-        <article class="project-card">
-
-          <div class="project-topline">
-            <span class="project-number">PROJECT 02</span>
-            <span class="project-status"><i></i> Version 1</span>
+        <!-- GLOBAL MARKET -->
+        <article class="project">
+          <div class="project-head">
+            <h3>GLOBAL MARKET</h3>
+            <p class="status status-build">In development</p>
+            <p class="project-type">Advertisement website for Kenya</p>
           </div>
 
-          <h3>JobConnect</h3>
-
-          <p class="project-type">Job board platform</p>
-
-          <p>
-            A platform concept connecting employers with job seekers.
-            Employers can publish opportunities while job seekers
-            can create profiles, browse listings and apply.
-          </p>
-
-          <ul class="project-features">
-            <li>Job listings and requirements</li>
-            <li>Separate employer and seeker areas</li>
-            <li>Registration and login</li>
-            <li>Employer application dashboard</li>
-          </ul>
-
-          <p class="project-note">
-            The first version was built with AI assistance
-            and is being improved.
-          </p>
-
-          <div class="tag-row">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>Appwrite</span>
+          <div class="project-body">
+            <p>
+              A website where people can post advertisements with photos and browse
+              what others are offering.
+            </p>
+            <ul class="bullets">
+              <li>Create an advertisement with media</li>
+              <li>Browse and discover listings</li>
+            </ul>
+            <p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Appwrite</span></p>
+            <div class="button-row">
+              <!-- When GLOBAL MARKET is live, add its link here, for example:
+              <a class="btn btn-primary btn-small" href="YOUR-LINK" target="_blank" rel="noopener noreferrer">Open live app</a> -->
+              <a class="btn btn-outline btn-small" href="https://github.com/wesambainnocent2401" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
           </div>
-
-          <div class="project-actions">
-            <a class="button button-primary button-small"
-               href="https://wesambainnocent2401.github.io/Jobconnect/"
-               target="_blank"
-               rel="noopener noreferrer">
-              Open live app ↗
-            </a>
-
-            <a class="button button-outline button-small"
-               href="https://github.com/wesambainnocent2401/Jobconnect"
-               target="_blank"
-               rel="noopener noreferrer">
-              GitHub ↗
-            </a>
-          </div>
-
         </article>
 
+        <p class="more-link"><a href="https://github.com/wesambainnocent2401" target="_blank" rel="noopener noreferrer">See all my code on GitHub</a></p>
       </div>
-
-
-      <!-- UPCOMING PROJECTS -->
-      <div class="up-next">
-
-        <div>
-          <span class="up-next-icon">↗</span>
-          <strong>What's next</strong>
-          <small>Ideas I'm exploring</small>
-        </div>
-
-        <p>
-          <b>School Portal</b>
-          <span>Python &amp; Flask</span>
-        </p>
-
-        <p>
-          <b>Online Marketplace</b>
-          <span>Seller and buyer workflows</span>
-        </p>
-
-        <p>
-          <b>IoT Robot Car</b>
-          <span>Raspberry Pi &amp; Python</span>
-        </p>
-
-        <p>
-          <b>Weather Station</b>
-          <span>Sensor data dashboard</span>
-        </p>
-
-      </div>
-
     </section>
 
 
-    <!-- CONTACT SECTION -->
-    <section class="section-shell section-block contact-section" id="contact">
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section class="section" id="achievements">
+      <div class="wrap">
+        <h2>Achievements</h2>
+        <p class="section-lead">Milestones, certificates and wins, with photos.</p>
 
-      <div class="contact-copy">
+        <div class="ach-grid" id="achievements-grid"></div>
 
-        <p class="eyebrow">
-          <span></span> GET IN TOUCH
+        <p class="ach-empty" id="achievements-empty" hidden>
+          No achievements here yet. The first one will be added as soon as I earn it.
         </p>
-
-        <h2>
-          Let's build <span>something useful.</span>
-        </h2>
-
-        <p>
-          Have a project idea, an internship opportunity,
-          or advice for a student developer? Send me a message.
-        </p>
-
-        <a class="contact-email" href="mailto:wesambainnocent0@gmail.com">
-          ✉ wesambainnocent0@gmail.com
-        </a>
-
-        <a class="contact-github"
-           href="https://github.com/wesambainnocent2401"
-           target="_blank"
-           rel="noopener noreferrer">
-          GH github.com/wesambainnocent2401
-        </a>
-
       </div>
+    </section>
 
 
-      <!-- CONTACT FORM -->
-      <form id="contact-form" class="contact-form">
+    <!-- ============ SUPPORT ============ -->
+    <section class="section" id="support">
+      <div class="wrap">
+        <h2>Support my work</h2>
 
-        <div class="form-row">
-
-          <div class="field">
-            <label for="name">Your name</label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              autocomplete="name"
-              maxlength="100"
-              required>
+        <div class="support-panel">
+          <div class="prose">
+            <p>
+              If something I built helped you, or you'd like to encourage a student
+              developer, you can send a small coffee or gift. It's never expected,
+              and every bit is appreciated.
+            </p>
           </div>
 
-          <div class="field">
-            <label for="email">Email address</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              maxlength="254"
-              required>
+          <div class="pay">
+            <p class="pay-label">M-Pesa</p>
+            <p class="pay-number" id="mpesa-number">0710 800 205</p>
+            <button class="btn btn-outline btn-small" type="button" id="copy-number" data-copy="0710800205">Copy number</button>
+            <p class="pay-status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section-last" id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+
+        <div class="contact-grid">
+
+          <div class="contact-copy">
+            <p class="section-lead">
+              Have a project idea, an internship opportunity or advice for a student
+              developer? Send me a message, or find me on any of these.
+            </p>
+
+            <ul class="contact-list">
+              <li><span>Email</span><a href="mailto:Com0063g@student.kibu.ac.ke">Com0063g@student.kibu.ac.ke</a></li>
+              <li><span>WhatsApp</span><a href="https://wa.me/254710800205" target="_blank" rel="noopener noreferrer">0710 800 205</a></li>
+              <li><span>GitHub</span><a href="https://github.com/wesambainnocent2401" target="_blank" rel="noopener noreferrer">wesambainnocent2401</a></li>
+              <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/wesamba-innocent-26070a409" target="_blank" rel="noopener noreferrer">Wesamba Innocent</a></li>
+              <li><span>TikTok</span><a href="https://www.tiktok.com/@mr_flex53" target="_blank" rel="noopener noreferrer">@mr_flex53</a></li>
+              <li><span>Instagram</span><a href="https://www.instagram.com/itswesamba" target="_blank" rel="noopener noreferrer">@itswesamba</a></li>
+              <li><span>Facebook</span><a href="https://www.facebook.com/profile.php?id=61560791684169" target="_blank" rel="noopener noreferrer">Wesamba Innocent</a></li>
+            </ul>
           </div>
 
-        </div>
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              </div>
+            </div>
 
+            <div class="field">
+              <label for="message">Your message</label>
+              <textarea id="message" name="message" rows="5" maxlength="3000" required></textarea>
+            </div>
 
-        <div class="field">
-          <label for="message">Your message</label>
-          <textarea
-            id="message"
-            name="message"
-            rows="5"
-            maxlength="3000"
-            required></textarea>
-        </div>
+            <!-- Anti-spam field: must stay empty -->
+            <div class="trap-wrap" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
 
+            <div class="form-bottom">
+              <span id="form-status" role="status" aria-live="polite"></span>
+              <button class="btn btn-primary" type="submit" id="send-btn">Send message</button>
+            </div>
 
-        <!-- Anti-spam field -->
-        <div class="trap-wrap" aria-hidden="true">
-          <label for="website">Leave this field empty</label>
-          <input
-            id="website"
-            name="website"
-            type="text"
-            tabindex="-1"
-            autocomplete="off">
-        </div>
-
-
-        <div class="form-bottom">
-
-          <span id="form-status" role="status" aria-live="polite">
-            Messages are welcome.
-          </span>
-
-          <button
-            class="button button-primary"
-            type="submit"
-            id="send-btn">
-            Send message <span>↗</span>
-          </button>
+            <p class="privacy-note">Your details are used only to reply to your message.</p>
+          </form>
 
         </div>
-
-        <p class="privacy-note">
-          Your details are used only to respond to your message.
-        </p>
-
-      </form>
-
+      </div>
     </section>
 
   </main>
 
 
-  <!-- FOOTER -->
+  <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
-
-    <a class="brand" href="#home">
-      <span class="brand-mark">WI<span>.</span></span>
-      <span>Wesamba <b>Innocent</b></span>
-    </a>
-
-    <p>
-      © <span id="year"></span> Wesamba Innocent · Built in Kenya.
-    </p>
-
-    <a class="back-top" href="#home">Back to top ↑</a>
-
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year"></span> Wesamba Innocent. Built in Kenya.</p>
+      <a href="#home">Back to top</a>
+    </div>
   </footer>
+
+
+  <!-- Achievement photo viewer -->
+  <dialog id="lightbox" class="lightbox" aria-label="Achievement photo">
+    <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
 
 </body>
 </html>
